@@ -26,6 +26,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Docker local environment
-.env.docker
