@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# StudyFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+StudyFlow es un organizador académico para tareas, trabajos prácticos, materiales de estudio y exámenes. Incluye tableros, calendario, archivo, cuentas con confirmación por correo y una aplicación de escritorio basada en Tauri.
 
-Currently, two official plugins are available:
+El frontend usa React, TypeScript, Vite y Zustand. Una API ASP.NET Core .NET 10 gestiona identidad con JWT, elementos y automatizaciones; EF Core/Npgsql accede a PostgreSQL. Resend participa en la confirmación de correo. La existencia de código **no implica funcionamiento validado** ni confirma que los despliegues históricos sigan activos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Estado
 
-## React Compiler
+Referencia documental: commit `8479077f80aedc1ae8bf3e051373baf22363fb37` (2026-12-01). No se realizó una verificación integral mediante ejecución. Las automatizaciones pueden archivar y eliminar elementos al iniciar la API; consultar [SETUP](docs/SETUP.md). La política definitiva de conservación y recuperación sigue abierta.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Documentación
 
-## Expanding the Oxlint configuration
+- [Contexto e historia](docs/PROJECT_CONTEXT.md)
+- [Arquitectura y datos](docs/ARCHITECTURE.md)
+- [Funcionalidades](docs/FUNCTIONALITIES.md)
+- [Contratos HTTP](docs/API_CONTRACTS.md)
+- [Sistema visual](docs/DESIGN_SYSTEM.md)
+- [Decisiones y cuestiones abiertas](docs/DECISIONS.md)
+- [Estado actual](docs/CURRENT_STATUS.md)
+- [Roadmap histórico y propuestas](docs/ROADMAP.md)
+- [Preparación de entornos](docs/SETUP.md)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+La [guía persistente de Codex](AGENTS.md) orienta el trabajo con este repositorio.
