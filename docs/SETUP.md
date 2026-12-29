@@ -2,7 +2,7 @@
 
 Referencia: 2026-12-01, commit `8479077f80aedc1ae8bf3e051373baf22363fb37`. Los comandos siguientes se infieren de manifiestos y configuraciones; **no se ejecutaron ni validaron operativamente** durante la consolidación. Son una guía para una etapa futura autorizada.
 
-> **Atención:** iniciar la API activa automatizaciones de inmediato y después por intervalo. Pueden archivar y **eliminar** elementos. No usar una base real como comprobación rutinaria. Antes de arrancar la API, confirmar destino, aislamiento y política de retención, respaldo y recuperación ([D07](DECISIONS.md#d07) y [D17](DECISIONS.md#d17)).
+> **Atención:** el servicio alojado de automatización no está registrado: iniciar la API no ejecuta el archivo ni el borrado automáticos, tampoco se ejecutan por intervalo. El procesador y sus reglas permanecen en código como medida transitoria. El borrado manual sigue siendo directo. No usar una base real como comprobación rutinaria; antes de arrancar la API, confirmar destino y aislamiento. La política de retención, respaldo y recuperación sigue pendiente ([D07](DECISIONS.md#d07) y [D17](DECISIONS.md#d17)).
 
 ## Requisitos previos y evidencia
 
@@ -22,7 +22,7 @@ Desde la **raíz del repositorio**, el lockfile respalda `npm ci` para instalar 
 
 ## Backend y servicios externos
 
-El proyecto es [`backend/StudyFlow.Api/StudyFlow.Api.csproj`](../backend/StudyFlow.Api/StudyFlow.Api.csproj). Desde la raíz, `dotnet restore backend/StudyFlow.Api/StudyFlow.Api.csproj` y `dotnet build backend/StudyFlow.Api/StudyFlow.Api.csproj` son comandos estándar **identificados estáticamente**, no probados aquí. `dotnet run --project backend/StudyFlow.Api/StudyFlow.Api.csproj` **inicia las automatizaciones**; reservarlo para un entorno aislado y autorizado después de completar la secuencia segura de abajo.
+El proyecto es [`backend/StudyFlow.Api/StudyFlow.Api.csproj`](../backend/StudyFlow.Api/StudyFlow.Api.csproj). Desde la raíz, `dotnet restore backend/StudyFlow.Api/StudyFlow.Api.csproj` y `dotnet build backend/StudyFlow.Api/StudyFlow.Api.csproj` son comandos estándar **identificados estáticamente**, no probados durante la consolidación. `dotnet run --project backend/StudyFlow.Api/StudyFlow.Api.csproj` no registra el servicio alojado de automatización en el estado actual; reservar el arranque para un entorno aislado y autorizado después de completar la secuencia segura de abajo.
 
 [`Program.cs`](../backend/StudyFlow.Api/Program.cs) requiere conexión `ConnectionStrings:DefaultConnection`, opciones `Jwt` y `StudyItemAutomation`; configura `Cors:AllowedOrigins`, `App:FrontendBaseUrl` y `Resend`. El registro por correo requiere Resend configurado y accesible; no se verificó cuenta, dominio ni entrega. Para configuración externa de ASP.NET Core, ejemplos de **nombres con marcadores** son `ConnectionStrings__DefaultConnection=<CADENA_DE_BASE_AISLADA>` y `Jwt__Key=<CLAVE_DE_PRUEBA>`; no son credenciales ni valores listos para usar. Confirmar el resto de claves y orígenes por entorno sin publicar secretos. `DataProtection:KeysPath` permite persistir claves en producción cuando se configura.
 
