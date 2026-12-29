@@ -6,6 +6,7 @@ Línea base técnica de la auditoría: commit `8479077f80aedc1ae8bf3e051373baf22
 |---|---|---|
 | Frontend/API | Implementados según evidencia estática: React/Vite y .NET 10 | Funcionamiento integral no verificado |
 | Actividades | Tareas, trabajos, materiales, exámenes, calendario y archivo en código | Reglas y UX no probadas; ver [FUNCTIONALITIES.md](FUNCTIONALITIES.md) |
+| Automatizaciones | Procesador y reglas de archivo y borrado conservados; servicio alojado sin registrar como medida transitoria | No se ejecutan al iniciar la API ni por intervalo; D17 sigue pendiente |
 | Autenticación/correo | Identity, JWT y Resend en código | Entrega, dominio y servicio no verificados |
 | Sesión | JWT en `localStorage` | Riesgo por evaluar |
 | Escritorio | Tauri 2 configurado | Build y distribución no verificados |
@@ -15,7 +16,7 @@ Línea base técnica de la auditoría: commit `8479077f80aedc1ae8bf3e051373baf22
 | Infraestructura | Vercel/Railway/Supabase Cloud históricos | Operación actual desconocida |
 | Documentación | P01–P10 completados y aprobados; P11-A integrado; P11-B aprobado | P11-C: registro de cierre preparado, pendiente de integración y confirmación final de la coordinación |
 
-Riesgos principales: eliminación automática sin recuperación comprobada, almacenamiento local del JWT, secretos, servicios externos no verificados y falta de pruebas. Ver [DECISIONS.md](DECISIONS.md), [ROADMAP.md](ROADMAP.md) y [SETUP.md](SETUP.md).
+Riesgos principales: política de conservación y recuperación sin resolver, borrado manual directo, exámenes ya archivados sin vista de recuperación en la interfaz, almacenamiento local del JWT, secretos, servicios externos no verificados y falta de pruebas. La suspensión transitoria de las automatizaciones no constituye una política de respaldo o recuperación. Ver [DECISIONS.md](DECISIONS.md), [ROADMAP.md](ROADMAP.md) y [SETUP.md](SETUP.md).
 
 ## Cierre documental y continuidad
 

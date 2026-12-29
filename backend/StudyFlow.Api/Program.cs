@@ -105,7 +105,6 @@ builder.Services
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IAcademicClock, AcademicClock>();
 builder.Services.AddScoped<IStudyItemAutomationProcessor, StudyItemAutomationProcessor>();
-builder.Services.AddHostedService<StudyItemAutomationBackgroundService>();
 builder.Services
     .AddAuthentication(options =>
     {
